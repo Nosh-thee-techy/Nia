@@ -22,6 +22,13 @@ const focusSchema = z.object({
         "STUDY",
         "RELATIONSHIPS",
         "MIND",
+        "WORK",
+        "SCHOOL",
+        "FRIENDS",
+        "FAMILY",
+        "PEACE",
+        "FUN",
+        "SPIRITUALITY",
       ]),
     )
     .min(1)
@@ -106,10 +113,10 @@ export async function completeOnboarding() {
     const user = await requireUser();
     await getPrisma().user.update({
       where: { id: user.id },
-      data: { onboardingComplete: true, onboardingStep: 5 },
+      data: { onboardingComplete: true, onboardingStep: 20, onboardingPhase: "complete" },
     });
     revalidatePath("/today");
-    return { href: "/plan/mood-board" };
+    return { href: "/today" };
   });
 }
 

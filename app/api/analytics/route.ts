@@ -3,6 +3,7 @@ import { z } from "zod";
 
 const allowed = [
   "onboarding_step",
+  "onboarding_phase",
   "plan_approved",
   "habit_done",
   "journal_saved",
@@ -12,6 +13,7 @@ const allowed = [
 const schema = z.object({
   event: z.enum(allowed),
   step: z.number().int().optional(),
+  phase: z.string().max(40).optional(),
 });
 
 export async function POST(request: Request) {
