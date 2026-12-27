@@ -1,12 +1,5 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { OnboardingFlow } from "@/components/onboarding/flow";
 
 export default function OnboardingPage() {
-  return (
-    <div className="mx-auto min-h-full max-w-[560px] bg-cream px-5 py-12">
-      <PlaceholderPage
-        title="Onboarding"
-        line="Five short questions will live here."
-      />
-    </div>
-  );
+  return <OnboardingFlow />;
 }
