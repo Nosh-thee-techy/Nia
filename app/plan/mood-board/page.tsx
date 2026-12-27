@@ -1,18 +1,21 @@
-import { MoodBoardClient } from "@/components/plan/mood-board-client";
-import { getBoards } from "@/app/actions/mood-board";
-import { loadOnboardedContext } from "@/lib/page-data";
+import { PlanClient } from "@/components/plan/plan-client";
+import { loadPlanData } from "@/lib/page-data";
 import { stockImages } from "@/lib/stock";
 
-export default async function MoodBoardPage() {
-  const context = await loadOnboardedContext();
-  if (!context.live) {
+export default async function PlanPage() {
+  const data = await loadPlanData();
+  if (!data.live) {
     return (
-      <MoodBoardClient
+      <PlanClient
         live={false}
+        wordOfYear="Becoming"
         boards={[
           {
             id: "demo-body",
             type: "BODY",
+            outcomeImage: stockImages.BODY[3]?.src,
+            processImage: stockImages.BODY[0]?.src,
+            caption: "A walk that feels kind",
             items: stockImages.BODY.slice(0, 2).map((item, index) => ({
               id: `demo-${index}`,
               imageUrl: item.src,
@@ -20,20 +23,9 @@ export default async function MoodBoardPage() {
             })),
           },
         ]}
+        chains={[]}
       />
     );
   }
-  const result = await getBoards();
-  const boards = result.ok
-    ? result.data.map((area) => ({
-        id: area.id,
-        type: area.type,
-        items: (area.board?.items ?? []).map((item) => ({
-          id: item.id,
-          imageUrl: item.imageUrl,
-          caption: item.caption,
-        })),
-      }))
-    : [];
-  return <MoodBoardClient live boards={boards} />;
+  return <PlanClient live boards={data.boards} chains={data.chains} wordOfYear={data.wordOfYear} />;
 }
