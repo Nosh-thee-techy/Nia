@@ -1,14 +1,17 @@
 import { cn } from "@/lib/utils";
 
-type ChatBubbleProps = {
+export function ChatBubble({
+  from,
+  children,
+  typing = false,
+  className,
+}: {
   from: "nia" | "user";
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  typing?: boolean;
   className?: string;
-};
-
-export function ChatBubble({ from, children, className }: ChatBubbleProps) {
+}) {
   const isNia = from === "nia";
-
   return (
     <div
       className={cn(
@@ -19,7 +22,15 @@ export function ChatBubble({ from, children, className }: ChatBubbleProps) {
         className,
       )}
     >
-      {children}
+      {typing ? (
+        <span className="flex gap-1" aria-label="Coach Nia is typing">
+          <span className="size-2 animate-pulse rounded-full bg-plum" />
+          <span className="size-2 animate-pulse rounded-full bg-plum [animation-delay:120ms]" />
+          <span className="size-2 animate-pulse rounded-full bg-plum [animation-delay:240ms]" />
+        </span>
+      ) : (
+        children
+      )}
     </div>
   );
 }
