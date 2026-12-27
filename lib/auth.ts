@@ -9,6 +9,9 @@ export class AuthError extends Error {
 }
 
 export async function requireUser() {
+  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || !process.env.CLERK_SECRET_KEY) {
+    throw new AuthError();
+  }
   const session = await auth();
   const clerkId = session.userId;
   if (!clerkId) {

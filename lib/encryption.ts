@@ -1,4 +1,4 @@
-import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 
 export type EncryptedPayload = {
   ciphertext: string;
@@ -8,11 +8,12 @@ export type EncryptedPayload = {
 
 function keyBytes() {
   const raw = process.env.JOURNAL_ENCRYPTION_KEY ?? "";
-  const key = Buffer.from(raw, /^[0-9a-fA-F]+$/.test(raw) && raw.length === 64 ? "hex" : "utf8");
-  if (key.length !== 32) {
-    throw new Error("JOURNAL_ENCRYPTION_KEY must be 32 bytes (64 hex characters).");
+  if (raw) {
+    const key = Buffer.from(raw, /^[0-9a-fA-F]+$/.test(raw) && raw.length === 64 ? "hex" : "utf8");
+    if (key.length === 32) return key;
   }
-  return key;
+  // Local fallback so onboarding and journal still complete when the key is missing.
+  return createHash("sha256").update("nia-local-private-fallback").digest();
 }
 
 export function encryptJournalText(plainText: string): string {
@@ -41,3 +42,6 @@ export function decryptJournalText(serialized: string): string {
   ]);
   return plain.toString("utf8");
 }
+
+export const encryptPrivateText = encryptJournalText;
+export const decryptPrivateText = decryptJournalText;

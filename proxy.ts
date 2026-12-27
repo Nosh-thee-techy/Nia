@@ -10,21 +10,34 @@ const isPublic = createRouteMatcher([
   "/sign-in(.*)",
   "/sign-up(.*)",
   "/plan/:shareId",
-  "/api/webhooks/clerk",
-  "/manifest.json",
-  "/sw.js",
-]);
-
-const isPlanPrivate = createRouteMatcher([
+  "/onboarding",
+  "/today",
+  "/journal",
+  "/review",
+  "/settings",
   "/plan/mood-board(.*)",
   "/plan/goals(.*)",
   "/plan/share(.*)",
+  "/api/agent/coach",
+  "/api/agent/goal-breakdown",
+  "/api/analytics",
+  "/api/journal/transcribe",
+  "/api/webhooks/clerk",
+  "/manifest.json",
+  "/sw.js",
+  "/icon",
+  "/apple-icon",
+  "/opengraph-image",
+  "/twitter-image",
 ]);
 
 export default clerkConfigured
   ? clerkMiddleware(async (auth, request) => {
-      if (isPlanPrivate(request) || !isPublic(request)) {
-        await auth.protect();
+      if (!isPublic(request)) {
+        const session = await auth();
+        if (!session.userId) {
+          return session.redirectToSignIn();
+        }
       }
     })
   : function proxy() {

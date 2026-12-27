@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth";
 import { breakDownGoal } from "@/lib/agent/breakdown";
 import { rateLimit } from "@/lib/rate-limit";
 import { getPrisma } from "@/lib/db";
+import { isLocalDemo } from "@/lib/demo-mode";
 
 const schema = z.object({
   focusArea: z.string(),
@@ -16,6 +17,16 @@ const schema = z.object({
 
 export async function POST(request: Request) {
   try {
+    if (isLocalDemo()) {
+      const body = schema.parse(await request.json());
+      const draft = await breakDownGoal({
+        ...body,
+        userId: "demo",
+        tone: "BESTIE",
+        faithEnabled: body.focusArea === "FAITH",
+      });
+      return NextResponse.json({ ok: true, data: draft });
+    }
     const user = await requireUser();
     const limit = rateLimit(`agent:${user.id}`, 12, 60 * 60 * 1000);
     if (!limit.ok) {

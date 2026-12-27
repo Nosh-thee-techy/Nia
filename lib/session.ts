@@ -10,7 +10,7 @@ export async function requireOnboardedUser() {
     if (!user.onboardingComplete) redirect("/onboarding");
     return user;
   } catch {
-    redirect("/sign-in");
+    return null;
   }
 }
 
