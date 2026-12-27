@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Tell the truth kindly">
+  <rect width="240" height="300" fill="#FFF8EC"/>
+  <circle cx="196" cy="42" r="28" fill="#F7D774"/>
+  <rect x="62" y="78" width="116" height="140" rx="10" fill="#E86A4A"/><rect x="74" y="90" width="92" height="8" fill="#F7D774"/><rect x="74" y="110" width="72" height="8" fill="#F7D774"/><rect x="74" y="130" width="84" height="8" fill="#F7D774"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#E86A4A" font-family="Georgia, serif">Tell the truth kindly</text>
+</svg>

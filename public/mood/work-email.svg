@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="One hard email sent">
+  <rect width="240" height="300" fill="#E8DFF2"/>
+  <circle cx="196" cy="42" r="28" fill="#F7D774"/>
+  <rect x="56" y="96" width="128" height="84" rx="10" fill="#24101F"/><path d="M56 104 l64 40 l64 -40" fill="none" stroke="#F7D774" stroke-width="8"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#24101F" font-family="Georgia, serif">One hard email sent</text>
+</svg>

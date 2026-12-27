@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="A table with room">
+  <rect width="240" height="300" fill="#FFF8EC"/>
+  <circle cx="196" cy="42" r="28" fill="#F7D774"/>
+  <ellipse cx="120" cy="130" rx="70" ry="22" fill="#E86A4A"/><rect x="70" y="130" width="10" height="60" fill="#E86A4A"/><rect x="160" y="130" width="10" height="60" fill="#E86A4A"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#E86A4A" font-family="Georgia, serif">A table with room</text>
+</svg>

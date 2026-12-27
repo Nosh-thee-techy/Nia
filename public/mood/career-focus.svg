@@ -1,6 +1,6 @@
-﻿<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 300'>
-  <rect width='240' height='300' fill='#E8DFF2'/>
-  <circle cx='120' cy='110' r='54' fill='#F7D774'/>
-  <path d='M40 230 C80 170, 160 170, 200 230' fill='#4B103F'/>
-  <text x='120' y='270' text-anchor='middle' font-size='16' fill='#24101F'>career-focus</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="One deep hour">
+  <rect width="240" height="300" fill="#E8DFF2"/>
+  <circle cx="196" cy="42" r="28" fill="#F7D774"/>
+  <path d="M90 120 h60 l-12 -40 h-36 z" fill="#F7D774"/><rect x="114" y="120" width="12" height="70" fill="#24101F"/><rect x="96" y="188" width="48" height="10" rx="4" fill="#24101F"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#24101F" font-family="Georgia, serif">One deep hour</text>
 </svg>

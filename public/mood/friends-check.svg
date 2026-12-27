@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Check on a friend first">
+  <rect width="240" height="300" fill="#FFF8EC"/>
+  <circle cx="196" cy="42" r="28" fill="#F7D774"/>
+  <path d="M120 190 C70 150, 60 110, 90 96 C108 86, 120 102, 120 102 C120 102, 132 86, 150 96 C180 110, 170 150, 120 190 Z" fill="#4B103F"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#E86A4A" font-family="Georgia, serif">Check on a friend first</text>
+</svg>

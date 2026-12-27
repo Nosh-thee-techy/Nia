@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Decline one extra thing">
+  <rect width="240" height="300" fill="#FFF8EC"/>
+  <circle cx="196" cy="42" r="28" fill="#E8DFF2"/>
+  <path d="M60 200 v-70 a60 60 0 0 1 120 0 v70" fill="none" stroke="#4B103F" stroke-width="14"/><rect x="108" y="140" width="24" height="60" fill="#F7D774"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">Decline one extra thing</text>
+</svg>

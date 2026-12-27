@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Shoes by the door">
+  <rect width="240" height="300" fill="#E8DFF2"/>
+  <circle cx="196" cy="42" r="28" fill="#F7D774"/>
+  <path d="M60 160 h70 c20 0 30 10 40 10 h20 v16 h-130 z" fill="#4B103F"/><path d="M70 150 h50 v12 h-50 z" fill="#E86A4A"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">Shoes by the door</text>
+</svg>

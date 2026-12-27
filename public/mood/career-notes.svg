@@ -1,6 +1,6 @@
-﻿<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 300'>
-  <rect width='240' height='300' fill='#E8DFF2'/>
-  <circle cx='120' cy='110' r='54' fill='#F7D774'/>
-  <path d='M40 230 C80 170, 160 170, 200 230' fill='#4B103F'/>
-  <text x='120' y='270' text-anchor='middle' font-size='16' fill='#24101F'>career-notes</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Work I am proud of">
+  <rect width="240" height="300" fill="#E8DFF2"/>
+  <circle cx="196" cy="42" r="28" fill="#F7D774"/>
+  <rect x="62" y="78" width="116" height="140" rx="10" fill="#24101F"/><rect x="74" y="90" width="92" height="8" fill="#F7D774"/><rect x="74" y="110" width="72" height="8" fill="#F7D774"/><rect x="74" y="130" width="84" height="8" fill="#F7D774"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#24101F" font-family="Georgia, serif">Work I am proud of</text>
 </svg>

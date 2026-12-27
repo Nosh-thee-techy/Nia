@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Arrive on time, without drama">
+  <rect width="240" height="300" fill="#E8DFF2"/>
+  <circle cx="196" cy="42" r="28" fill="#F7D774"/>
+  <rect x="48" y="100" width="144" height="70" rx="12" fill="#24101F"/><rect x="60" y="112" width="36" height="24" fill="#F7D774"/><rect x="108" y="112" width="36" height="24" fill="#F7D774"/><circle cx="80" cy="176" r="12" fill="#4B103F"/><circle cx="160" cy="176" r="12" fill="#4B103F"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#24101F" font-family="Georgia, serif">Arrive on time, without drama</text>
+</svg>

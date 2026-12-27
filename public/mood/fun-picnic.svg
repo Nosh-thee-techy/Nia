@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="A picnic that is simple">
+  <rect width="240" height="300" fill="#F7D774"/>
+  <circle cx="196" cy="42" r="28" fill="#E86A4A"/>
+  <circle cx="100" cy="140" r="28" fill="#FFF8EC"/><circle cx="140" cy="148" r="24" fill="#E86A4A"/><circle cx="124" cy="112" r="18" fill="#4B103F"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">A picnic that is simple</text>
+</svg>

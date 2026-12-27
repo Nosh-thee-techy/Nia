@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Lights down on time">
+  <rect width="240" height="300" fill="#FFF8EC"/>
+  <circle cx="196" cy="42" r="28" fill="#E8DFF2"/>
+  <circle cx="128" cy="120" r="42" fill="#4B103F"/><circle cx="148" cy="108" r="34" fill="#E8DFF2"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">Lights down on time</text>
+</svg>

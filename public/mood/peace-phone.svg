@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Phone in another room">
+  <rect width="240" height="300" fill="#FFF8EC"/>
+  <circle cx="196" cy="42" r="28" fill="#E8DFF2"/>
+  <rect x="88" y="70" width="64" height="120" rx="12" fill="#4B103F"/><rect x="96" y="84" width="48" height="84" rx="6" fill="#E8DFF2"/><circle cx="120" cy="178" r="5" fill="#E8DFF2"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">Phone in another room</text>
+</svg>

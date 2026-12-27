@@ -1,6 +1,11 @@
-﻿<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 300'>
-  <rect width='240' height='300' fill='#E8DFF2'/>
-  <circle cx='120' cy='110' r='54' fill='#F7D774'/>
-  <path d='M40 230 C80 170, 160 170, 200 230' fill='#4B103F'/>
-  <text x='120' y='270' text-anchor='middle' font-size='16' fill='#24101F'>body-walk</text>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+  <rect width="240" height="300" fill="#E8DFF2"/>
+  <circle cx="188" cy="52" r="28" fill="#F7D774"/>
+  <path d="M0 210 C50 170, 90 190, 140 168 C180 152, 210 176, 240 160 L240 300 L0 300 Z" fill="#4B103F"/>
+  <path d="M0 236 C70 206, 120 228, 240 198 L240 300 L0 300 Z" fill="#E86A4A" opacity="0.85"/>
+  <circle cx="118" cy="118" r="16" fill="#FFF8EC"/>
+  <path d="M118 136 C118 136, 104 176, 96 198" stroke="#FFF8EC" stroke-width="8" stroke-linecap="round"/>
+  <path d="M118 150 C132 162, 146 158, 154 148" stroke="#FFF8EC" stroke-width="7" stroke-linecap="round"/>
+  <path d="M104 198 L92 232" stroke="#FFF8EC" stroke-width="7" stroke-linecap="round"/>
+  <path d="M112 198 L128 230" stroke="#FFF8EC" stroke-width="7" stroke-linecap="round"/>
 </svg>

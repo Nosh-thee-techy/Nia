@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Water and sky">
+  <rect width="240" height="300" fill="#F7D774"/>
+  <circle cx="196" cy="42" r="28" fill="#E86A4A"/>
+  <circle cx="120" cy="120" r="36" fill="#E86A4A"/><g stroke="#4B103F" stroke-width="6" stroke-linecap="round"><path d="M120 50 v18"/><path d="M120 172 v18"/><path d="M50 120 h18"/><path d="M172 120 h18"/><path d="M70 70 l12 12"/><path d="M158 158 l12 12"/><path d="M170 70 l-12 12"/><path d="M82 158 l-12 12"/></g>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">Water and sky</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Bag packed the night before">
+  <rect width="240" height="300" fill="#FFF8EC"/>
+  <circle cx="196" cy="42" r="28" fill="#E8DFF2"/>
+  <rect x="70" y="110" width="100" height="80" rx="12" fill="#4B103F"/><path d="M96 110 v-16 a24 24 0 0 1 48 0 v16" fill="none" stroke="#E86A4A" stroke-width="8"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">Bag packed the night before</text>
+</svg>

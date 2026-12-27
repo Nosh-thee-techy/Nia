@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="A film without guilt">
+  <rect width="240" height="300" fill="#F7D774"/>
+  <circle cx="196" cy="42" r="28" fill="#E86A4A"/>
+  <path d="M120 70 l14 36 h38 l-30 22 12 36 -34 -22 -34 22 12 -36 -30 -22 h38 z" fill="#E86A4A"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">A film without guilt</text>
+</svg>

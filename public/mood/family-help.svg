@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Help without keeping score">
+  <rect width="240" height="300" fill="#E8DFF2"/>
+  <circle cx="196" cy="42" r="28" fill="#E86A4A"/>
+  <ellipse cx="96" cy="140" rx="28" ry="18" fill="#4B103F"/><ellipse cx="144" cy="140" rx="28" ry="18" fill="#F7D774"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">Help without keeping score</text>
+</svg>

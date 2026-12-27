@@ -1,6 +1,6 @@
-﻿<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 300'>
-  <rect width='240' height='300' fill='#E8DFF2'/>
-  <circle cx='120' cy='110' r='54' fill='#F7D774'/>
-  <path d='M40 230 C80 170, 160 170, 200 230' fill='#4B103F'/>
-  <text x='120' y='270' text-anchor='middle' font-size='16' fill='#24101F'>mind-window</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="A window and a breath">
+  <rect width="240" height="300" fill="#FFF8EC"/>
+  <circle cx="196" cy="42" r="28" fill="#E8DFF2"/>
+  <rect x="64" y="70" width="112" height="140" rx="8" fill="#4B103F"/><rect x="76" y="82" width="40" height="52" fill="#E8DFF2"/><rect x="124" y="82" width="40" height="52" fill="#E8DFF2"/><rect x="76" y="142" width="40" height="52" fill="#E8DFF2"/><rect x="124" y="142" width="40" height="52" fill="#E8DFF2"/>
+  <text x="120" y="268" text-anchor="middle" font-size="13" fill="#4B103F" font-family="Georgia, serif">A window and a breath</text>
 </svg>
