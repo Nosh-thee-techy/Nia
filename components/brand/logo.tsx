@@ -1,34 +1,65 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type LogoProps = {
   href?: string;
   tone?: "plum" | "cream";
+  variant?: "compact" | "lockup";
   className?: string;
 };
 
-export function Logo({ href = "/", tone = "plum", className }: LogoProps) {
-  const mark = tone === "cream" ? "#FFF8EC" : "#4B103F";
-  const word = tone === "cream" ? "text-cream" : "text-plum";
+const MARK = {
+  plum: "/brand/nia-mark.png",
+  cream: "/brand/nia-mark-cream.png",
+} as const;
 
+const WORD = {
+  plum: "/brand/nia-word.png",
+  cream: "/brand/nia-word-cream.png",
+} as const;
+
+export function Logo({
+  href = "/",
+  tone = "plum",
+  variant = "compact",
+  className,
+}: LogoProps) {
   return (
     <Link
       href={href}
-      className={cn("inline-flex items-center gap-2", className)}
+      className={cn("inline-flex items-center", className)}
       aria-label="nia home"
     >
-      <span
-        className="relative inline-flex h-8 w-8 items-end justify-center overflow-hidden rounded-full bg-butter"
-        aria-hidden="true"
-      >
-        <span
-          className="mb-0 h-4 w-6 rounded-t-full"
-          style={{ backgroundColor: mark }}
+      {variant === "lockup" ? (
+        <Image
+          src="/brand/nia-logo.png"
+          alt=""
+          width={96}
+          height={96}
+          sizes="64px"
+          className="h-16 w-16 rounded-2xl"
         />
-      </span>
-      <span className={cn("font-display text-2xl lowercase leading-none", word)}>
-        nia
-      </span>
+      ) : (
+        <span className="inline-flex items-center gap-2">
+          <Image
+            src={MARK[tone]}
+            alt=""
+            width={636}
+            height={330}
+            sizes="64px"
+            className="h-7 w-auto sm:h-8"
+          />
+          <Image
+            src={WORD[tone]}
+            alt=""
+            width={414}
+            height={220}
+            sizes="48px"
+            className="h-5 w-auto sm:h-6"
+          />
+        </span>
+      )}
     </Link>
   );
 }

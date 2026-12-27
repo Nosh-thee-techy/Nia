@@ -4,7 +4,7 @@
   "description": "Plan with intention. Live it daily.",
   "display": "standalone",
   "theme_color": "#4B103F",
-  "background_color": "#FFF8EC",
+  "background_color": "#FAD978",
   "start_url": "/today",
   "icons": [
     {

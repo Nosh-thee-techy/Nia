@@ -1,7 +1,15 @@
-const SHELL = ["/", "/today", "/manifest.json", "/icons/icon-192.png"];
+const SHELL = [
+  "/",
+  "/today",
+  "/manifest.json",
+  "/icons/icon-192.png",
+  "/brand/nia-logo.png",
+  "/brand/nia-mark.png",
+  "/brand/nia-word.png",
+];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open("nia-shell-v1").then((cache) => cache.addAll(SHELL)));
+  event.waitUntil(caches.open("nia-shell-v2").then((cache) => cache.addAll(SHELL)));
   self.skipWaiting();
 });
 
@@ -16,7 +24,7 @@ self.addEventListener("fetch", (event) => {
     fetch(request)
       .then((response) => {
         const copy = response.clone();
-        caches.open("nia-shell-v1").then((cache) => cache.put(request, copy));
+        caches.open("nia-shell-v2").then((cache) => cache.put(request, copy));
         return response;
       })
       .catch(() => caches.match(request).then((cached) => cached || caches.match("/today"))),
