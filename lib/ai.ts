@@ -7,9 +7,14 @@ function baseUrl() {
   return (process.env.LLM_BASE_URL ?? "https://api.openai.com/v1").replace(/\/$/, "");
 }
 
+function timeoutMs() {
+  const raw = Number(process.env.LLM_TIMEOUT_MS ?? 12000);
+  return Number.isFinite(raw) ? raw : 12000;
+}
+
 async function once(messages: ChatMessage[], jsonSchema?: unknown) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30_000);
+  const timer = setTimeout(() => controller.abort(), timeoutMs());
   try {
     const response = await fetch(`${baseUrl()}/chat/completions`, {
       method: "POST",
