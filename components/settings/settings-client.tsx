@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Chip } from "@/components/nia/chip";
 import { Field, TextField } from "@/components/nia/fields";
+import { GuideReset } from "@/components/nia/guide-reset";
 import { Headline } from "@/components/nia/headline";
 import { Modal } from "@/components/nia/modal";
 import { NiaButton } from "@/components/nia/button";
@@ -14,6 +15,8 @@ import {
   updateProfile,
   updateReminderPrefs,
 } from "@/app/actions/settings";
+import { clearDemo, writeDemo } from "@/lib/demo-store";
+import { useDemoState } from "@/lib/use-demo";
 
 export function SettingsClient({
   live,
@@ -31,7 +34,9 @@ export function SettingsClient({
     links: { id: string; partnerName: string; partnerContact: string; frequency: string }[];
   };
 }) {
+  const demo = useDemoState();
   const [tone, setTone] = useState(settings.tone);
+  const activeTone = live ? tone : demo.tone;
   const [reminderEnabled, setReminderEnabled] = useState(settings.reminderEnabled);
   const [reminderHour, setReminderHour] = useState(settings.reminderHour);
   const [keepAudio, setKeepAudio] = useState(settings.keepAudio);
@@ -40,20 +45,32 @@ export function SettingsClient({
   const [confirm, setConfirm] = useState("");
   const [modal, setModal] = useState(false);
   const [toast, setToast] = useState("");
+  const [links, setLinks] = useState(settings.links);
 
   return (
     <div className="space-y-8">
       <Headline as="h2">Settings</Headline>
+      <section>
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">First-time tips</p>
+        <p className="mt-2 text-sm text-ink/70">Short notes from Coach Nia on the first visit to each step.</p>
+        <div className="mt-3">
+          <GuideReset />
+        </div>
+      </section>
       <section>
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink">Coach tone</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {(["GENTLE", "BESTIE", "FIRM"] as const).map((item) => (
             <Chip
               key={item}
-              selected={tone === item}
+              selected={activeTone === item}
               onClick={async () => {
                 setTone(item);
-                if (live) await updateProfile({ tone: item });
+                if (!live) {
+                  writeDemo({ tone: item });
+                  return;
+                }
+                await updateProfile({ tone: item });
               }}
             >
               {item.toLowerCase()}
@@ -118,7 +135,24 @@ export function SettingsClient({
         <NiaButton
           variant="secondary"
           onClick={async () => {
-            if (!live) return;
+            if (!partnerName.trim() || !partnerContact.trim()) {
+              setToast("Add a name and a contact first.");
+              return;
+            }
+            if (!live) {
+              setLinks((current) => [
+                ...current,
+                {
+                  id: `demo-${Date.now()}`,
+                  partnerName,
+                  partnerContact,
+                  frequency: "weekly",
+                },
+              ]);
+              setPartnerName("");
+              setPartnerContact("");
+              return;
+            }
             const result = await saveAccountability({
               partnerName,
               partnerContact,
@@ -129,7 +163,7 @@ export function SettingsClient({
         >
           Save partner
         </NiaButton>
-        {settings.links.map((link) => (
+        {links.map((link) => (
           <p key={link.id} className="text-sm text-ink/70">
             {link.partnerName} · {link.frequency}
           </p>
@@ -138,7 +172,18 @@ export function SettingsClient({
       <NiaButton
         variant="secondary"
         onClick={async () => {
-          if (!live) return;
+          if (!live) {
+            const blob = new Blob(
+              [JSON.stringify({ name: settings.name, tone, reminderEnabled, reminderHour, keepAudio, links }, null, 2)],
+              { type: "application/json" },
+            );
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "nia-export.json";
+            link.click();
+            return;
+          }
           const result = await exportMyData();
           if (!result.ok) {
             setToast(result.error);
@@ -164,7 +209,12 @@ export function SettingsClient({
           confirmDisabled={confirm !== "DELETE"}
           onCancel={() => setModal(false)}
           onConfirm={async () => {
-            if (!live) return;
+            if (!live) {
+              clearDemo();
+              setModal(false);
+              setToast("This local preview was cleared.");
+              return;
+            }
             const result = await deleteMyAccount(confirm);
             if (!result.ok) setToast(result.error);
           }}
