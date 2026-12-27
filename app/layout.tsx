@@ -35,6 +35,17 @@ export const metadata: Metadata = {
     title: "nia",
     statusBarStyle: "default",
   },
+  openGraph: {
+    title: "Nia",
+    description: "Plan with intention. Live it daily.",
+    siteName: "Nia",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nia",
+    description: "Plan with intention. Live it daily.",
+  },
 };
 
 export const viewport: Viewport = {
@@ -48,28 +59,36 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const content = (
+  const body = (
+    <>
+      <Suspense fallback={children}>
+        <ShellGate>{children}</ShellGate>
+      </Suspense>
+      <PwaRegister />
+      <PushPrompt />
+    </>
+  );
+
+  return (
     <html
       lang="en"
       className={`${fraunces.variable} ${plusJakarta.variable} ${caveat.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
     >
-      <body className="min-h-full bg-cream font-sans text-ink">
-        <Suspense fallback={children}>
-          <ShellGate>{children}</ShellGate>
-        </Suspense>
-        <PwaRegister />
-        <PushPrompt />
+      <body className="min-h-dvh w-full bg-cream font-sans text-ink">
+        {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
+          <ClerkProvider
+            signInUrl="/sign-in"
+            signUpUrl="/sign-up"
+            signInFallbackRedirectUrl="/today"
+            signUpFallbackRedirectUrl="/onboarding"
+          >
+            {body}
+          </ClerkProvider>
+        ) : (
+          body
+        )}
       </body>
     </html>
-  );
-
-  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
-    return content;
-  }
-
-  return (
-    <ClerkProvider signInFallbackRedirectUrl="/today" signUpFallbackRedirectUrl="/onboarding">
-      {content}
-    </ClerkProvider>
   );
 }
