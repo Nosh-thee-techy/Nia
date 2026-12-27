@@ -13,6 +13,8 @@ import { Skeleton } from "@/components/nia/skeleton";
 import { Toast } from "@/components/nia/toast";
 import { createEntry } from "@/app/actions/journal";
 import { track } from "@/lib/analytics";
+import { writeDemo } from "@/lib/demo-store";
+import { useDemoState } from "@/lib/use-demo";
 
 const moods = ["Calm", "Tired", "Hopeful", "Heavy", "Proud", "Restless"];
 
@@ -34,9 +36,21 @@ export function JournalClient({
   const [transcribing, setTranscribing] = useState(false);
   const [toast, setToast] = useState("");
   const [open, setOpen] = useState<string | null>(null);
+  const demo = useDemoState();
+  const localEntries = live ? entries : demo.journal;
+  const chain = demo.chains[0];
+  const niaPrompt =
+    type === "MORNING"
+      ? chain
+        ? `What is the tiniest way to keep "${chain.dailyTinyHabit}" today?`
+        : "What would make today feel kept?"
+      : chain
+        ? `Did "${chain.obstacle}" show up? What did you do, even if it was tiny?`
+        : "What did you actually do, even if it was tiny?";
   const recorder = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
   const timer = useRef<number | null>(null);
+  const paper = useRef<HTMLTextAreaElement | null>(null);
 
   async function startVoice() {
     try {
@@ -77,7 +91,17 @@ export function JournalClient({
 
   async function save() {
     if (!live) {
-      setToast("Add Clerk and database keys to save a real entry.");
+      const next = [
+        {
+          id: `demo-${Date.now()}`,
+          date: new Date().toISOString().slice(0, 10),
+          moodTags: tags,
+          summary: text.trim(),
+        },
+        ...localEntries,
+      ];
+      writeDemo({ journal: next });
+      setText("");
       return;
     }
     const result = await createEntry({ type, text, moodTags: tags, keepAudio });
@@ -114,19 +138,14 @@ export function JournalClient({
         </Chip>
       </div>
       <div className="mt-6 flex items-start gap-3 rounded-card bg-lilac p-4">
-        <CoachNiaAvatar size={40} />
-        <p className="font-display text-[20px] leading-[26px] text-plum">
-          {type === "MORNING" ? "What would make today feel kept?" : "What did you actually do, even if it was tiny?"}
-        </p>
+        <CoachNiaAvatar size={40} expression="listening" />
+        <p className="font-display text-[20px] leading-[26px] text-plum">{niaPrompt}</p>
       </div>
       <textarea
+        ref={paper}
         value={text}
         onChange={(event) => setText(event.target.value)}
         className="mt-6 min-h-[180px] w-full rounded-input border border-plum/20 bg-card px-4 py-3 font-display text-[18px] leading-[32px] text-ink outline-none focus:border-2 focus:border-plum"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(transparent 31px, rgba(75,16,63,.18) 32px)",
-        }}
       />
       <div className="mt-4 flex flex-wrap gap-2">
         {moods.map((mood) => (
@@ -167,14 +186,15 @@ export function JournalClient({
         Encrypted. Never shown on your public poster.
       </p>
       <div className="mt-8 space-y-3">
-        {entries.length === 0 ? (
+        {(live ? entries : localEntries).length === 0 ? (
           <EmptyState
             note="the page is waiting"
             line="Write one honest line. That is enough for today."
             action="Start writing"
+            onAction={() => paper.current?.focus()}
           />
         ) : (
-          entries.map((entry) => (
+          (live ? entries : localEntries).map((entry) => (
             <JournalCard
               key={entry.id}
               date={entry.date}

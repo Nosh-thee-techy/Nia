@@ -12,6 +12,7 @@ import { Toast } from "@/components/nia/toast";
 import { createGoalWithHabit, updateGoal } from "@/app/actions/goals";
 import { track } from "@/lib/analytics";
 import type { GoalDraft } from "@/lib/agent/tools";
+import { useDemoState } from "@/lib/use-demo";
 
 type Area = { id: string; type: string; captions: string[] };
 type SavedGoal = {
@@ -42,6 +43,16 @@ export function GoalsClient({
   const [drafts, setDrafts] = useState<Record<string, GoalDraft>>({});
   const [loading, setLoading] = useState<string | null>(null);
   const [toast, setToast] = useState("");
+  const demo = useDemoState();
+  const localAreas = (demo.areas.length ? demo.areas : ["BODY"]).map((type) => ({
+    id: `demo-${type.toLowerCase()}`,
+    type,
+    captions: demo.boards.find((board) => board.type === type)?.items.map((item) => item.caption) ?? [],
+  }));
+  const localReflection = live
+    ? reflection
+    : [demo.feelings.join(", "), demo.leaving].filter(Boolean).join(". Leaving: ");
+  const visibleAreas = live ? areas : localAreas;
 
   async function draft(area: Area, previous?: GoalDraft, instruction?: string) {
     setLoading(area.id);
@@ -53,7 +64,7 @@ export function GoalsClient({
           focusArea: area.type,
           userGoal: `A kinder, steadier ${area.type.toLowerCase()} year`,
           moodCaptions: area.captions,
-          reflection,
+          reflection: localReflection,
           previousDraft: previous,
           instruction,
         }),
@@ -88,14 +99,14 @@ export function GoalsClient({
       router.push("/plan/share");
       return;
     }
-    for (const area of areas) {
+    for (const area of visibleAreas) {
       const draftValue = drafts[area.id];
       if (!draftValue) continue;
       const result = await createGoalWithHabit({
         focusAreaId: area.id,
         title: draftValue.approachGoal,
         approachTitle: draftValue.approachGoal,
-        whyItMatters: reflection || "This is the year I practice it.",
+        whyItMatters: localReflection || "This is the year I practice it.",
         marchTarget: draftValue.marchTarget,
         weeklyAction: draftValue.weeklyAction,
         obstacle: draftValue.obstacle,
@@ -122,7 +133,7 @@ export function GoalsClient({
         {goals.map((goal) => (
           <GoalCard key={goal.id} {...goal} />
         ))}
-        {areas.map((area) => {
+        {visibleAreas.map((area) => {
           const draftValue = drafts[area.id];
           return (
             <section key={area.id} className="space-y-4">

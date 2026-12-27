@@ -55,6 +55,15 @@ export async function toggleCompletion(input: unknown) {
         create: { habitId: habit.id, userId: user.id, date, status: data.status },
         update: { status: data.status },
       });
+      await getPrisma().checkIn.create({
+        data: {
+          userId: user.id,
+          habitId: habit.id,
+          date,
+          kind: "habit",
+          status: data.status,
+        },
+      });
     }
     revalidatePath("/today");
     return { habitId: habit.id, status: data.status };

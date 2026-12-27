@@ -13,6 +13,7 @@ export function HabitCard({
   type,
   onToggle,
   onTiny,
+  onExpand,
 }: {
   title: string;
   cue: string;
@@ -22,6 +23,7 @@ export function HabitCard({
   type?: string;
   onToggle: () => void;
   onTiny: () => void;
+  onExpand?: () => void;
 }) {
   const done = status === "DONE" || status === "TINY";
   return (
@@ -38,12 +40,13 @@ export function HabitCard({
       >
         {done ? <Check className="size-5" strokeWidth={1.8} /> : null}
       </button>
-      <div className="min-w-0 flex-1">
+      <button type="button" className="min-w-0 flex-1 text-left" onClick={onExpand}>
         <p className={cn("font-semibold text-ink", done && "text-ink/50 line-through")}>{title}</p>
         <p className="text-sm text-ink/60">
           {cue} · {timeOfDay}
         </p>
-      </div>
+        <p className="text-xs text-plum">Tap to see the chain</p>
+      </button>
       {status === "TINY" ? (
         <span className="rounded-pill bg-butter px-3 py-1 text-xs font-semibold text-plum">TINY</span>
       ) : (
