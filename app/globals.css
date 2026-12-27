@@ -111,9 +111,16 @@
 
   html {
     @apply font-sans;
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
   }
 
   body {
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: clip;
     background: var(--nia-cream);
     color: var(--nia-ink);
     font-family: var(--font-sans), sans-serif;
@@ -136,4 +143,111 @@
 
 @utility shadow-nia {
   box-shadow: var(--nia-shadow);
+}
+
+.nia-reveal {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  filter: none;
+}
+
+.nia-reveal.is-armed:not(.is-in) {
+  will-change: transform, opacity, clip-path;
+}
+
+.nia-reveal-rise.is-armed:not(.is-in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.nia-reveal-stagger.is-armed:not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+}
+
+.nia-reveal-slide.is-armed:not(.is-in) {
+  opacity: 0;
+  transform: translateX(42px) scale(0.94);
+}
+
+.nia-reveal-poster.is-armed:not(.is-in) {
+  opacity: 0;
+  clip-path: inset(12% 10% 18% 10% round 28px);
+  transform: translateY(16px);
+}
+
+.nia-reveal-unfold.is-armed:not(.is-in) {
+  opacity: 0;
+  transform: perspective(900px) rotateX(12deg) translateY(18px);
+  transform-origin: top center;
+}
+
+.nia-reveal-fade.is-armed:not(.is-in) {
+  opacity: 0;
+}
+
+.nia-reveal.is-armed {
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nia-avatar-stage {
+  animation: nia-avatar-bob 3.6s ease-in-out infinite;
+}
+
+.nia-avatar-float .nia-avatar-stage {
+  animation: nia-avatar-bob 4.8s ease-in-out infinite;
+}
+
+.nia-avatar-blink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: transparent;
+  animation: nia-avatar-blink 5.4s ease-in-out infinite;
+}
+
+@keyframes nia-avatar-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes nia-avatar-blink {
+  0%,
+  92%,
+  100% {
+    background: transparent;
+  }
+  94%,
+  96% {
+    background: rgba(36, 16, 31, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nia-reveal,
+  .nia-reveal.is-armed,
+  .nia-reveal.is-armed:not(.is-in) {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    filter: none;
+    transition: none;
+  }
+
+  .nia-avatar-stage,
+  .nia-avatar-float .nia-avatar-stage,
+  .nia-avatar-blink::after {
+    animation: none;
+    transform: none;
+  }
 }

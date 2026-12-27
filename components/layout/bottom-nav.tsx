@@ -24,7 +24,7 @@ export function BottomNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-cream pb-[env(safe-area-inset-bottom)] lg:hidden"
       style={{ height: "calc(72px + env(safe-area-inset-bottom))" }}
       aria-label="Primary"
     >
