@@ -1,0 +1,11 @@
+// Nia schema — Prompt 1 keeps generator + datasource only.
+// Models land in Prompt 2.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
