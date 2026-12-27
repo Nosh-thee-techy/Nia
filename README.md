@@ -2,7 +2,7 @@
 
 Plan with intention. Live it daily.
 
-This repo is the Next.js App Router scaffold for Nia. Feature logic, Coach Nia, and database models come in later prompts.
+Nia is a Next.js App Router planner with Coach Nia, encrypted journaling, and a public 2027 poster.
 
 ## Setup
 
@@ -28,6 +28,20 @@ On macOS or Linux use `cp .env.example .env.local`.
 npx prisma generate
 ```
 
+5. After `DATABASE_URL` points at Neon Postgres with pgvector available, apply the schema:
+
+```bash
+npx prisma migrate deploy
+```
+
+For a fresh local database you can also run:
+
+```bash
+npx prisma migrate dev --name init
+```
+
+Do not run migrate until `DATABASE_URL` is set. The SQL lives in `prisma/migrations`.
+
 ## Environment variables
 
 | Variable | Purpose |
@@ -42,9 +56,9 @@ npx prisma generate
 | `LLM_MODEL` | Model name used by the LLM provider. |
 | `NEXT_PUBLIC_APP_URL` | Public app URL, for example `http://localhost:3000`. |
 | `CRON_SECRET` | Bearer secret required by `/api/cron/*` routes. |
-| `JOURNAL_ENCRYPTION_KEY` | AES-256-GCM key for journal text at rest. |
+| `JOURNAL_ENCRYPTION_KEY` | AES-256-GCM key for journal text at rest. Use 64 hex characters. |
 
-Until Clerk keys are present, sign-in and sign-up routes still load as placeholders.
+Until Clerk and database keys are present, pages still render with local preview data.
 
 ## Run
 
@@ -56,16 +70,18 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run lint
+npm run typecheck
 npm run build
 npm start
 ```
 
-## Routes in this scaffold
+## Routes
 
-- `/` landing placeholder
+- `/` landing
 - `/sign-in`, `/sign-up`
 - `/onboarding`
 - `/plan/mood-board`, `/plan/goals`, `/plan/share`, `/plan/[shareId]`
 - `/today`, `/journal`, `/review`, `/settings`
 - `/api/webhooks/clerk`
 - `/api/cron/reminders`, `/api/cron/weekly-review`
+- `/api/agent/goal-breakdown`, `/api/journal/transcribe`, `/api/push/subscribe`

@@ -1,14 +1,16 @@
 import { SignUp } from "@clerk/nextjs";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { Headline } from "@/components/nia/headline";
+import { Logo } from "@/components/brand/logo";
 
 export default function SignUpPage() {
   if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
     return (
       <div className="min-h-full bg-cream px-5 py-12">
-        <PlaceholderPage
-          title="Sign up"
-          line="Add Clerk keys to .env.local to enable sign-up."
-        />
+        <Logo />
+        <Headline className="mt-8">Start planning</Headline>
+        <p className="mt-4 max-w-[640px] text-ink/70">
+          Add Clerk keys to .env.local to enable sign-up.
+        </p>
       </div>
     );
   }
