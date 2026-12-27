@@ -15,6 +15,13 @@ enum FocusType {
   STUDY
   RELATIONSHIPS
   MIND
+  WORK
+  SCHOOL
+  FRIENDS
+  FAMILY
+  PEACE
+  FUN
+  SPIRITUALITY
 }
 
 enum Tone {
@@ -35,49 +42,114 @@ enum CompletionStatus {
   MISSED
 }
 
-model User {
-  id                 String   @id @default(cuid())
-  clerkId            String   @unique
-  email              String   @unique
-  name               String?
-  wordOfYear         String?
-  tone               Tone     @default(BESTIE)
-  avatarConfig       Json?
-  shareId            String   @unique @default(cuid())
-  onboardingComplete Boolean  @default(false)
-  onboardingStep     Int      @default(1)
-  reflection         String?
-  reminderEnabled    Boolean  @default(true)
-  reminderHour       Int      @default(7)
-  keepAudio          Boolean  @default(false)
-  pushSubscription   Json?
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+enum WheelSlice {
+  MONEY
+  BODY
+  WORK
+  FAITH
+  FRIENDS
+  FAMILY
+  PEACE
+  FUN
+}
 
-  focusAreas      FocusArea[]
-  moodBoards      MoodBoard[]
-  goals           Goal[]
-  habits          Habit[]
-  completions     HabitCompletion[]
-  journalEntries  JournalEntry[]
-  memories        MemoryEmbedding[]
-  accountability  AccountabilityLink[]
-  notifications   NotificationLog[]
-  reviewDecisions ReviewDecision[]
+enum ImageRole {
+  OUTCOME
+  PROCESS
+  EXTRA
+}
+
+model User {
+  id                   String   @id @default(cuid())
+  clerkId              String   @unique
+  email                String   @unique
+  name                 String?
+  wordOfYear           String?
+  resolution           String?
+  tone                 Tone     @default(BESTIE)
+  avatarConfig         Json?
+  shareId              String   @unique @default(cuid())
+  onboardingComplete   Boolean  @default(false)
+  onboardingStep       Int      @default(1)
+  onboardingPhase      String   @default("welcome")
+  reflection           String?
+  reflectionEncrypted  String?
+  calendarCounts       Json?
+  guideDismissals      Json?
+  reminderEnabled      Boolean  @default(true)
+  reminderHour         Int      @default(7)
+  keepAudio            Boolean  @default(false)
+  pushSubscription     Json?
+  quarterIndex         Int      @default(1)
+  lastWheelYear        Int?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  focusAreas         FocusArea[]
+  moodBoards         MoodBoard[]
+  goals              Goal[]
+  habits             Habit[]
+  completions        HabitCompletion[]
+  journalEntries     JournalEntry[]
+  memories           MemoryEmbedding[]
+  accountability     AccountabilityLink[]
+  notifications      NotificationLog[]
+  reviewDecisions    ReviewDecision[]
+  reflectionAnswers  ReflectionAnswer[]
+  wheelScores        WheelScore[]
+  goalChains         GoalChain[]
+  checkIns           CheckIn[]
+  aiProfile          AiProfile?
 
   @@index([clerkId])
 }
 
-model FocusArea {
+model ReflectionAnswer {
+  id               String   @id @default(cuid())
+  userId           String
+  screenKey        String
+  payloadEncrypted String
+  skipped          Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, screenKey])
+  @@index([userId])
+}
+
+model WheelScore {
   id        String     @id @default(cuid())
   userId    String
-  type      FocusType
-  priority  Int
+  year      Int
+  slice     WheelSlice
+  score     Int
+  label     String?
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  board     MoodBoard?
-  goals     Goal[]
+
+  @@unique([userId, year, slice])
+  @@index([userId, year])
+}
+
+model FocusArea {
+  id           String     @id @default(cuid())
+  userId       String
+  type         FocusType
+  priority     Int
+  outcomeImage String?
+  processImage String?
+  caption      String?
+  obstacle     String?
+  wordOfYear   String?
+  feelingChips String[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  board        MoodBoard?
+  goals        Goal[]
+  chain        GoalChain?
 
   @@unique([userId, type])
   @@index([userId])
@@ -103,6 +175,7 @@ model MoodBoardItem {
   blobPathname String?
   caption      String    @default("")
   tags         String[]
+  role         ImageRole @default(EXTRA)
   sortOrder    Int       @default(0)
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
@@ -111,10 +184,36 @@ model MoodBoardItem {
   @@index([boardId, sortOrder])
 }
 
+model GoalChain {
+  id              String    @id @default(cuid())
+  userId          String
+  focusAreaId     String    @unique
+  visionCaption   String
+  yearlyProof     String
+  twelveWeekGoal  String
+  monthlyGoal     String    @default("")
+  weeklyAction    String
+  dailyTinyHabit  String
+  tinyMinutes     Int       @default(2)
+  cue             String
+  obstacle        String
+  ifThenPlan      String
+  approved        Boolean   @default(false)
+  shrinkCount     Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  focusArea       FocusArea @relation(fields: [focusAreaId], references: [id], onDelete: Cascade)
+  goal            Goal?
+
+  @@index([userId])
+}
+
 model Goal {
-  id            String    @id @default(cuid())
+  id            String     @id @default(cuid())
   userId        String
   focusAreaId   String
+  chainId       String?    @unique
   title         String
   approachTitle String
   whyItMatters  String
@@ -123,12 +222,13 @@ model Goal {
   obstacle      String
   copingPlan    String
   targetDate    DateTime?
-  isActive      Boolean   @default(true)
-  shrinkCount   Int       @default(0)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  focusArea     FocusArea @relation(fields: [focusAreaId], references: [id], onDelete: Cascade)
+  isActive      Boolean    @default(true)
+  shrinkCount   Int        @default(0)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  user          User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  focusArea     FocusArea  @relation(fields: [focusAreaId], references: [id], onDelete: Cascade)
+  chain         GoalChain? @relation(fields: [chainId], references: [id], onDelete: SetNull)
   habits        Habit[]
 
   @@index([userId])
@@ -146,6 +246,7 @@ model Habit {
   daysOfWeek    Int[]
   timeOfDay     String
   type          String            @default("general")
+  visionImage   String?
   isActive      Boolean           @default(true)
   createdAt     DateTime          @default(now())
   updatedAt     DateTime          @updatedAt
@@ -153,6 +254,7 @@ model Habit {
   user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   completions   HabitCompletion[]
   notifications NotificationLog[]
+  checkIns      CheckIn[]
 
   @@index([userId])
   @@index([goalId])
@@ -173,6 +275,23 @@ model HabitCompletion {
   @@index([userId, date])
 }
 
+model CheckIn {
+  id            String            @id @default(cuid())
+  userId        String
+  habitId       String?
+  date          DateTime          @db.Date
+  kind          String
+  status        CompletionStatus?
+  noteEncrypted String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  habit         Habit?            @relation(fields: [habitId], references: [id], onDelete: SetNull)
+
+  @@index([userId, date])
+  @@index([habitId, date])
+}
+
 model JournalEntry {
   id            String      @id @default(cuid())
   userId        String
@@ -187,6 +306,29 @@ model JournalEntry {
   user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, date])
+}
+
+model AiProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  memory    Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AiUsageLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  job       String
+  model     String
+  tokens    Int      @default(0)
+  cached    Boolean  @default(false)
+  ms        Int      @default(0)
+  fallback  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([job, createdAt])
 }
 
 model MemoryEmbedding {
