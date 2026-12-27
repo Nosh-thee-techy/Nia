@@ -1,12 +1,41 @@
-import { PlaceholderPage } from "@/components/placeholder-page";
+import Link from "next/link";
+import { PlanPoster } from "@/components/plan/poster";
+import { getPublicPlan } from "@/lib/share";
 
-export default function PublicSharePage() {
+export default async function PublicSharePage({
+  params,
+}: {
+  params: Promise<{ shareId: string }>;
+}) {
+  const { shareId } = await params;
+  let data: {
+    name: string | null;
+    wordOfYear: string | null;
+    images: string[];
+    goals: { title: string; habit: string | null }[];
+    createdAt: Date;
+  } = {
+    name: "A Nia planner",
+    wordOfYear: "Becoming",
+    images: [],
+    goals: [],
+    createdAt: new Date(),
+  };
+  if (process.env.DATABASE_URL) {
+    const plan = await getPublicPlan(shareId).catch(() => null);
+    if (plan) data = plan;
+  }
   return (
     <div className="min-h-full bg-cream px-5 py-12">
-      <PlaceholderPage
-        title="Shared plan"
-        line="The public poster for this share link will render here."
-      />
+      <PlanPoster data={data} />
+      <div className="mx-auto mt-8 max-w-[520px]">
+        <Link
+          href="/sign-up"
+          className="inline-flex h-[52px] w-full items-center justify-center rounded-pill bg-plum font-semibold text-cream"
+        >
+          Plan mine with Nia
+        </Link>
+      </div>
     </div>
   );
 }
