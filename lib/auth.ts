@@ -1,11 +1,32 @@
-export type AuthUser = {
-  id: string;
-  clerkId: string;
-  email: string;
-  name: string | null;
-};
+import { auth, currentUser } from "@clerk/nextjs/server";
+import { getPrisma } from "@/lib/db";
 
-export async function requireUser(): Promise<AuthUser> {
-  // TODO: Clerk auth() -> find User by clerkId -> create from profile if missing.
-  throw new Error("TODO: implement requireUser");
+export class AuthError extends Error {
+  status = 401;
+  constructor(message = "Unauthorized") {
+    super(message);
+  }
+}
+
+export async function requireUser() {
+  const session = await auth();
+  const clerkId = session.userId;
+  if (!clerkId) {
+    throw new AuthError();
+  }
+
+  const prisma = getPrisma();
+  const existing = await prisma.user.findUnique({ where: { clerkId } });
+  if (existing) return existing;
+
+  const profile = await currentUser();
+  const email =
+    profile?.primaryEmailAddress?.emailAddress ??
+    profile?.emailAddresses[0]?.emailAddress ??
+    `${clerkId}@users.nia.local`;
+  const name = [profile?.firstName, profile?.lastName].filter(Boolean).join(" ") || null;
+
+  return prisma.user.create({
+    data: { clerkId, email, name },
+  });
 }

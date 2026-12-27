@@ -1,8 +1,17 @@
-import type { PrismaClient } from "@/app/generated/prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@/app/generated/prisma/client";
 
-export function getPrisma(): PrismaClient {
-  // TODO: construct PrismaClient with the Neon adapter once DATABASE_URL is set.
-  throw new Error("TODO: implement getPrisma");
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+
+export function getPrisma() {
+  if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL is not set.");
+  }
+  if (!globalForPrisma.prisma) {
+    const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+    globalForPrisma.prisma = new PrismaClient({ adapter });
+  }
+  return globalForPrisma.prisma;
 }
 
-export type DatabaseClient = PrismaClient;
+export type DatabaseClient = ReturnType<typeof getPrisma>;
