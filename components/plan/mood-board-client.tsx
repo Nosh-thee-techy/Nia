@@ -12,6 +12,8 @@ import { NiaButton } from "@/components/nia/button";
 import { Toast } from "@/components/nia/toast";
 import { addStockItem, deleteItem, updateCaption, uploadItem } from "@/app/actions/mood-board";
 import { stockImages } from "@/lib/stock";
+import { writeDemo } from "@/lib/demo-store";
+import { useDemoState } from "@/lib/use-demo";
 
 type Board = {
   id: string;
@@ -26,12 +28,48 @@ export function MoodBoardClient({ live, boards }: { live: boolean; boards: Board
   const [caption, setCaption] = useState("");
   const [toast, setToast] = useState("");
   const [progress, setProgress] = useState(0);
-  const board = boards.find((item) => item.id === active) ?? boards[0];
-  const ready = boards.length > 0 && boards.every((item) => item.items.length > 0);
+  const demo = useDemoState();
+  const seededBoards =
+    demo.boards.length > 0
+      ? demo.boards
+      : (demo.areas.length ? demo.areas : ["BODY"]).map((type) => ({
+          id: `demo-${type.toLowerCase()}`,
+          type,
+          items:
+            boards.find((item) => item.type === type)?.items ??
+            (stockImages[type] ?? []).slice(0, 1).map((item, index) => ({
+              id: `seed-${type.toLowerCase()}-${index}`,
+              imageUrl: item.src,
+              caption: item.caption,
+            })),
+        }));
+  const visibleBoards = live ? boards : seededBoards;
+  const board = visibleBoards.find((item) => item.id === active) ?? visibleBoards[0];
+  const ready = visibleBoards.length > 0 && visibleBoards.every((item) => item.items.length > 0);
   const stock = useMemo(() => stockImages[board?.type ?? "BODY"] ?? [], [board]);
 
+  function persist(next: Board[]) {
+    writeDemo({ boards: next });
+  }
+
   async function addStock(src: string, nextCaption: string) {
-    if (!live || !board) return;
+    if (!board) return;
+    if (!live) {
+      persist(
+        visibleBoards.map((item) =>
+          item.id === board.id
+            ? {
+                ...item,
+                items: [
+                  ...item.items,
+                  { id: `${src}-${item.items.length}`, imageUrl: src, caption: nextCaption },
+                ],
+              }
+            : item,
+        ),
+      );
+      return;
+    }
     const result = await addStockItem({
       focusAreaId: board.id,
       imageUrl: src,
@@ -43,7 +81,21 @@ export function MoodBoardClient({ live, boards }: { live: boolean; boards: Board
   }
 
   async function onUpload(file: File) {
-    if (!live || !board) return;
+    if (!board) return;
+    if (!live) {
+      const url = URL.createObjectURL(file);
+      persist(
+        visibleBoards.map((item) =>
+          item.id === board.id
+            ? {
+                ...item,
+                items: [...item.items, { id: url, imageUrl: url, caption: file.name }],
+              }
+            : item,
+        ),
+      );
+      return;
+    }
     setProgress(30);
     const form = new FormData();
     form.set("focusAreaId", board.id);
@@ -62,7 +114,7 @@ export function MoodBoardClient({ live, boards }: { live: boolean; boards: Board
       </Headline>
       <p className="mt-3 max-w-[640px] text-ink/70">Pick images that feel like the year you want to practice.</p>
       <div className="mt-6 flex gap-2 overflow-x-auto pb-1">
-        {boards.map((item) => (
+        {visibleBoards.map((item) => (
           <Chip key={item.id} selected={item.id === board?.id} onClick={() => setActive(item.id)}>
             {item.type.toLowerCase()}
           </Chip>
@@ -131,7 +183,21 @@ export function MoodBoardClient({ live, boards }: { live: boolean; boards: Board
             <NiaButton
               size="small"
               onClick={async () => {
-                if (!live) return;
+                if (!live) {
+                  persist(
+                    visibleBoards.map((item) =>
+                      item.id === board?.id
+                        ? {
+                            ...item,
+                            items: item.items.map((entry) =>
+                              entry.id === selected ? { ...entry, caption } : entry,
+                            ),
+                          }
+                        : item,
+                    ),
+                  );
+                  return;
+                }
                 const result = await updateCaption({ itemId: selected, caption });
                 if (!result.ok) setToast(result.error);
                 else router.refresh();
@@ -142,7 +208,17 @@ export function MoodBoardClient({ live, boards }: { live: boolean; boards: Board
             <NiaButton
               variant="destructive"
               onClick={async () => {
-                if (!live) return;
+                if (!live) {
+                  persist(
+                    visibleBoards.map((item) =>
+                      item.id === board?.id
+                        ? { ...item, items: item.items.filter((entry) => entry.id !== selected) }
+                        : item,
+                    ),
+                  );
+                  setSelected(null);
+                  return;
+                }
                 const result = await deleteItem(selected);
                 if (!result.ok) setToast(result.error);
                 else {

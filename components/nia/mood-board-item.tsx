@@ -15,8 +15,8 @@ export function MoodBoardItem({
   selected?: boolean;
   onSelect?: () => void;
 }) {
-  return (
-    <button type="button" onClick={onSelect} className="mb-4 block w-full break-inside-avoid text-left">
+  const content = (
+    <>
       <span
         className={cn(
           "relative block overflow-hidden rounded-arch",
@@ -38,6 +38,16 @@ export function MoodBoardItem({
         ) : null}
       </span>
       {caption ? <p className="mt-2 font-hand text-[20px] -rotate-2 text-plum">{caption}</p> : null}
+    </>
+  );
+
+  if (!onSelect) {
+    return <div className="mb-4 block w-full break-inside-avoid text-left">{content}</div>;
+  }
+
+  return (
+    <button type="button" onClick={onSelect} className="mb-4 block w-full break-inside-avoid text-left">
+      {content}
     </button>
   );
 }

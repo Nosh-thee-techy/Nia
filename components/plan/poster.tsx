@@ -18,16 +18,16 @@ export function PlanPoster({ data }: { data: PosterData }) {
         <div className="flex justify-center">
           <Logo />
         </div>
-        <h1 className="mt-4 font-display text-[28px] leading-[34px] text-plum">My 2027, with intention</h1>
+        <h1 className="mt-4 font-display text-[28px] leading-[34px] text-plum">My 2027 Action Board</h1>
         <p className="mt-2 text-sm text-ink/70">{data.name ?? "A Nia planner"}</p>
         <p className="mt-3 font-display text-[40px] italic text-plum">{data.wordOfYear ?? "Becoming"}</p>
       </div>
       <div className="grid grid-cols-3 gap-2 px-4 py-4">
         {(data.images.length ? data.images : ["/mood/body-walk.svg", "/mood/mind-window.svg", "/mood/money-jar.svg"])
           .slice(0, 3)
-          .map((src) => (
+          .map((src, index) => (
             <Image
-              key={src}
+              key={`${src}-${index}`}
               src={src}
               alt="Mood"
               width={140}
