@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Caveat, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { ShellGate } from "@/components/layout/shell-gate";
+import { PwaRegister, PushPrompt } from "@/components/pwa/register";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -56,6 +57,8 @@ export default function RootLayout({
         <Suspense fallback={children}>
           <ShellGate>{children}</ShellGate>
         </Suspense>
+        <PwaRegister />
+        <PushPrompt />
       </body>
     </html>
   );
@@ -64,5 +67,9 @@ export default function RootLayout({
     return content;
   }
 
-  return <ClerkProvider>{content}</ClerkProvider>;
+  return (
+    <ClerkProvider signInFallbackRedirectUrl="/today" signUpFallbackRedirectUrl="/onboarding">
+      {content}
+    </ClerkProvider>
+  );
 }
